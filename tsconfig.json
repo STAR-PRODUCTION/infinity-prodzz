@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "paths": {
+      "@apt/ui": ["./packages/ui/src"],
+      "@apt/ui/*": ["./packages/ui/src/*"],
+      "@apt/config": ["./packages/config/src"],
+      "@apt/config/*": ["./packages/config/src/*"],
+      "@apt/types": ["./packages/types/src"],
+      "@apt/types/*": ["./packages/types/src/*"],
+      "@apt/utils": ["./packages/utils/src"],
+      "@apt/utils/*": ["./packages/utils/src/*"],
+      "@apt/firebase": ["./packages/firebase/src"],
+      "@apt/firebase/*": ["./packages/firebase/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", ".expo"]
+}

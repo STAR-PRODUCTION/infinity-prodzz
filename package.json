@@ -1,0 +1,31 @@
+{
+  "name": "apt-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistèm APT - Jesyon Hotel, Restoran ak Mini Bar",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "turbo run dev --filter=@apt/admin",
+    "dev:cashier": "turbo run dev --filter=@apt/cashier",
+    "dev:tablet": "turbo run dev --filter=@apt/tablet",
+    "dev:restaurant": "turbo run dev --filter=@apt/restaurant",
+    "dev:hotel": "turbo run dev --filter=@apt/hotel",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json}\""
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "npm@10.0.0"
+}

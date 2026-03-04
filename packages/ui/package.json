@@ -1,0 +1,24 @@
+{
+  "name": "@apt/ui",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "tamagui": "^1.114.0",
+    "@tamagui/config": "^1.114.0",
+    "@tamagui/font-inter": "^1.114.0",
+    "@tamagui/themes": "^1.114.0",
+    "react": "18.3.1",
+    "react-native": "0.76.9"
+  },
+  "devDependencies": {
+    "@types/react": "~18.3.0",
+    "typescript": "^5.7.0"
+  }
+}

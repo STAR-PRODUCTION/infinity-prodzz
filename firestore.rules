@@ -1,0 +1,115 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========== Helper Functions ==========
+
+    // Verifye si itilizatè a konekte
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Jwenn wòl itilizatè a
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    // Verifye si itilizatè a gen yon wòl spesifik
+    function hasRole(role) {
+      return isAuthenticated() && getUserRole() == role;
+    }
+
+    // Verifye si itilizatè a se admin oswa super_admin
+    function isAdmin() {
+      return isAuthenticated() && getUserRole() in ['super_admin', 'admin'];
+    }
+
+    // Verifye si itilizatè a se super_admin
+    function isSuperAdmin() {
+      return isAuthenticated() && getUserRole() == 'super_admin';
+    }
+
+    // ========== Users Collection ==========
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin();
+      allow update: if isAdmin() || request.auth.uid == userId;
+      allow delete: if isSuperAdmin();
+    }
+
+    // ========== Menu Items ==========
+    match /menuItems/{itemId} {
+      allow read: if true; // Tablet app pa bezwen auth pou li meni
+      allow write: if isAdmin();
+    }
+
+    // ========== Orders ==========
+    match /orders/{orderId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+
+    // ========== Rooms ==========
+    match /rooms/{roomId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'receptionist', 'housekeeper'];
+    }
+
+    // ========== Reservations ==========
+    match /reservations/{reservationId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'receptionist'];
+      allow update: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'receptionist'];
+      allow delete: if isAdmin();
+    }
+
+    // ========== Guests ==========
+    match /guests/{guestId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'receptionist'];
+    }
+
+    // ========== Transactions ==========
+    match /transactions/{transactionId} {
+      allow read: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'comptable', 'cashier'];
+      allow create: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'cashier'];
+      allow update, delete: if isAdmin();
+    }
+
+    // ========== Cashier Shifts ==========
+    match /cashierShifts/{shiftId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'cashier'];
+      allow update: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'cashier'];
+      allow delete: if isAdmin();
+    }
+
+    // ========== Mini Bar Items ==========
+    match /miniBarItems/{itemId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ========== Mini Bar Consumptions ==========
+    match /miniBarConsumptions/{consumptionId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'receptionist', 'cashier'];
+      allow update, delete: if isAdmin();
+    }
+
+    // ========== Inventory ==========
+    match /inventory/{itemId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'chef'];
+    }
+
+    // ========== Daily Reports ==========
+    match /dailyReports/{reportId} {
+      allow read: if isAuthenticated() && getUserRole() in ['super_admin', 'admin', 'comptable'];
+      allow write: if isAdmin();
+    }
+  }
+}

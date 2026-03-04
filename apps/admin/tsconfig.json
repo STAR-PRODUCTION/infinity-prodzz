@@ -1,0 +1,34 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@apt/ui": [
+        "../../packages/ui/src"
+      ],
+      "@apt/config": [
+        "../../packages/config/src"
+      ],
+      "@apt/types": [
+        "../../packages/types/src"
+      ],
+      "@apt/utils": [
+        "../../packages/utils/src"
+      ],
+      "@apt/firebase": [
+        "../../packages/firebase/src"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
